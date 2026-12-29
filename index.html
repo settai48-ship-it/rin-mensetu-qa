@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東京高専 面接一問一答</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#43303f;background:
+ radial-gradient(circle at 12% 8%,rgba(255,182,213,.35) 0 90px,transparent 91px),
+ radial-gradient(circle at 88% 22%,rgba(167,243,208,.40) 0 110px,transparent 111px),
+ radial-gradient(circle at 80% 85%,rgba(221,214,254,.38) 0 100px,transparent 101px),
+ linear-gradient(180deg,#fff7fa 0%,#fffdf3 55%,#f3fff8 100%);
+ background-attachment:fixed}
+header{background:linear-gradient(120deg,#f9a8c9 0%,#fbc2d9 45%,#b8e6d5 100%);color:#5b2140;padding:20px 16px 18px;border-bottom:3px solid #fff;box-shadow:0 4px 18px rgba(231,84,128,.18)}
+header .wrap{max-width:760px;margin:0 auto}
+header h1{font-size:23px;margin:0 0 5px;letter-spacing:.02em}
+header p{margin:0;font-size:14px;color:#6d3350}
+main{max-width:760px;margin:0 auto;padding:16px 14px 28px}
+@media(min-width:900px){main{max-width:860px;padding:24px}header .wrap{max-width:860px}#q{font-size:30px}}
+.card{background:rgba(255,255,255,.96);border:2px solid #ffd6e7;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(194,24,91,.10),0 2px 6px rgba(67,48,63,.06);margin-bottom:16px}
+.card h2{font-size:18px;margin:0 0 12px;color:#7a2450}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:130px;border-radius:18px;padding:14px 10px;text-align:center;border:2px solid #fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.stat:nth-child(1){background:linear-gradient(160deg,#ffe4ef,#ffd1e3)}
+.stat:nth-child(2){background:linear-gradient(160deg,#e3f7ec,#c9f0dc)}
+.stat:nth-child(3){background:linear-gradient(160deg,#efeaff,#ddd3ff)}
+.stat b{display:block;font-size:27px;color:#8a1c4f}
+.stat:nth-child(2) b{color:#14663f}.stat:nth-child(3) b{color:#5636a3}
+.stat span{font-size:13px;color:#6b5563;font-weight:bold}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:20px;margin-top:14px;border:0;border-radius:999px;overflow:hidden;background:#ffe9f2;box-shadow:inset 0 1px 4px rgba(194,24,91,.18)}
+progress::-webkit-progress-bar{background:#ffe9f2;border-radius:999px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#f78fb8,#e75480 60%,#7fd6b5);border-radius:999px;transition:width .6s ease}
+progress::-moz-progress-bar{background:linear-gradient(90deg,#f78fb8,#e75480 60%,#7fd6b5);border-radius:999px}
+.cheer{margin-top:10px;text-align:center;font-size:17px;font-weight:bold;color:#a4135c;background:#fff0f6;border:2px dashed #f9a8c9;border-radius:999px;padding:9px 14px}
+.badge{display:inline-block;background:#ffe0ec;color:#8a1c4f;border:1.5px solid #f9a8c9;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:bold}
+.badge2{background:#e9e4ff;color:#5636a3;border-color:#c4b5fd}
+#q{font-size:24px;line-height:1.55;font-weight:bold;margin:14px 0;color:#3d2436}
+button{font-size:16px;padding:13px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#e75480,#c2185b);color:#fff;cursor:pointer;font-family:inherit;font-weight:bold;box-shadow:0 4px 12px rgba(194,24,91,.28);transition:transform .12s ease,box-shadow .12s ease,opacity .12s ease}
+button:hover{box-shadow:0 6px 16px rgba(194,24,91,.34)}
+button:active{transform:scale(.96);opacity:.92}
+button.sub{background:#fff;color:#8a1c4f;border:2px solid #f4a9c6;box-shadow:0 3px 9px rgba(194,24,91,.12)}
+button.chip{background:#fff7fa;color:#6d3350;border:2px solid #ffd1e3;padding:10px 13px;font-size:15px;box-shadow:none}
+button.chip.on{background:linear-gradient(135deg,#e75480,#c2185b);color:#fff;border-color:#c2185b;box-shadow:0 4px 12px rgba(194,24,91,.30)}
+.row{display:flex;gap:9px;flex-wrap:wrap}.row button{flex:1}
+textarea,input[type=text]{width:100%;font-size:17px;line-height:1.65;padding:13px 14px;border:2px solid #f3c6da;border-radius:18px;font-family:inherit;background:#fffdfd;color:#43303f}
+textarea:focus,input[type=text]:focus{outline:3px solid #ffd6e7;border-color:#e75480;background:#fff}
+textarea{min-height:112px;overflow-y:hidden;resize:none;overflow-wrap:anywhere}
+#conclusion{min-height:84px}
+#memo{min-height:140px}
+#customQ{min-height:84px}
+label{display:block;font-weight:bold;margin:18px 0 7px;color:#7a2450}
+.tapTitle{font-size:19px;font-weight:bold;margin:20px 0 5px;color:#a4135c}
+.tapChips{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+button.tapchip{background:#eafaf2;color:#14663f;border:2px solid #8fd8b6;padding:11px 14px;font-size:16px;border-radius:999px;flex:0 1 auto;box-shadow:0 3px 8px rgba(20,102,63,.12)}
+button.tapchip.on{background:linear-gradient(135deg,#34b37a,#1d8a57);color:#fff;border-color:#1d8a57;box-shadow:0 5px 13px rgba(20,102,63,.32)}
+button.tapchip.form{background:#fff6e8;color:#9a5a12;border-color:#f5c98a}
+button.tapchip.form.on{background:linear-gradient(135deg,#f0a13c,#dd7f16);color:#fff;border-color:#dd7f16;box-shadow:0 5px 13px rgba(221,127,22,.32)}
+.tapGroup{font-size:14px;font-weight:bold;color:#8a6d7d;margin:13px 0 2px}
+details{margin-top:13px;background:#f2fbf6;border:2px solid #c9f0dc;border-radius:18px;padding:13px 15px;font-size:16px;line-height:1.75}
+summary{font-weight:bold;cursor:pointer;color:#14663f}
+.rate button{font-size:27px;background:#fff7fa;color:#8a6d7d;border:2px solid #ffd1e3;box-shadow:none;padding:12px}
+.rate button.sel{background:linear-gradient(135deg,#f78fb8,#c2185b);color:#fff;border-color:#c2185b;box-shadow:0 6px 16px rgba(194,24,91,.35);transform:scale(1.04)}
+#saveMsg,#micMsg,#dataMsg{font-size:16px;line-height:1.65;margin-top:11px;white-space:pre-wrap;color:#a4135c;font-weight:bold}
+#micMsg,#dataMsg{font-weight:normal;color:#6d3350}
+small{color:#7d6473;line-height:1.65}
+#dataBox{min-height:168px;font-size:16px}
+.list{margin-top:10px}
+.list button{display:block;width:100%;text-align:left;background:#fffafd;color:#43303f;border:1.5px solid #ffd6e7;margin-bottom:8px;font-size:15px;line-height:1.55;border-radius:16px;box-shadow:none;font-weight:normal}
+.followWrap{margin-top:18px;background:linear-gradient(165deg,#eefaf3,#e2f5ea);border:2px solid #a9dfc4;border-radius:20px;padding:16px}
+.followWrap h3{font-size:18px;margin:0 0 5px;color:#14663f}
+.followItem{background:#fff;border:1.5px solid #d8f0e3;border-radius:18px;padding:14px;margin-top:11px;box-shadow:0 3px 10px rgba(20,102,63,.08)}
+.followQ{font-weight:bold;font-size:16px;line-height:1.65;margin:0 0 9px}
+.followItem textarea{min-height:112px;font-size:17px;border-color:#bfe6d2}
+.followItem textarea:focus{outline-color:#c9f0dc;border-color:#34b37a}
+.followItem .row{margin-top:8px}
+.followItem .row button{flex:0 1 auto;padding:10px 13px;font-size:15px}
+button.tapchip.small{padding:8px 12px;font-size:14px}
+.warn{background:#fff1f2;border:2px solid #fda4af;color:#881337;border-radius:18px;padding:15px;font-size:16px;line-height:1.75;margin-bottom:16px}
+.guide{background:linear-gradient(160deg,#fff8ec,#fff0f6);border:2px dashed #f4a9c6}
+.guide ol{font-size:19px;line-height:1.95;margin:6px 0;padding-left:27px;font-weight:bold;color:#5b2140}
+.aiWrap{margin-top:18px;background:linear-gradient(165deg,#f1edff,#e7e0ff);border:2px solid #c4b5fd;border-radius:20px;padding:16px}
+.aiWrap h3{font-size:18px;margin:0 0 8px;color:#5636a3}
+.aiText{white-space:pre-wrap;font-size:16px;line-height:1.85;background:#fff;border:1.5px solid #ddd3ff;border-radius:16px;padding:14px}
+.statusLine{font-size:14px;color:#7d6473;line-height:1.75;margin-top:9px}
+.ver{font-size:13px;color:#7a3a5c!important}
+details.fold{margin-top:13px;background:#fffafd;border:2px solid #ffd6e7}
+details.fold summary{font-size:16px;padding:4px 0;color:#8a1c4f}
+.guideHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.guideHead h2{margin:0}
+.guideHead button{flex:0 1 auto;padding:9px 14px;font-size:15px}
+.guide.small{padding:13px 20px}
+.autoNote{font-size:15px;color:#7d6473;margin:9px 0 0;line-height:1.65}
+</style></head><body>
+<header><div class="wrap"><h1>🌸 東京高専 面接一問一答 🎀</h1><p>推薦入試面接 2027年1月17日 ✨ 声に出して練習しよう 🌱</p><p class="ver" id="verLine"></p></div></header>
+<main>
+<div class="warn" id="storageWarn" style="display:none"></div>
+<div class="card guide" id="guideCard">
+<div class="guideHead"><h2>🎀 使い方（3ステップ）</h2><button class="sub" id="guideToggle" onclick="toggleGuide()">小さくする</button></div>
+<div id="guideBody">
+<ol>
+<li>タップして答える（音声でもOK）</li>
+<li>下の「一括書き出し」をコピーして、パパに送る</li>
+<li>パパから返ってきた文を「一括取り込み」に貼る → AI評価が見られるよ</li>
+</ol>
+</div>
+<p class="statusLine" id="statusLine"></p>
+</div>
+
+<div class="card">
+<h2>🌸 ホーム</h2>
+<div class="stats">
+<div class="stat"><b id="statImp">0/15</b><span>最重要15問</span></div>
+<div class="stat"><b id="statAll">0/102</b><span>全問 評価済み</span></div>
+<div class="stat"><b id="statCount">0回</b><span>練習回数</span></div>
+</div>
+<progress id="bar" max="100" value="0"></progress>
+<div class="cheer" id="cheerMsg">🌱 まずは今日の一問から始めよう！</div>
+<div class="row" style="margin-top:12px">
+<button onclick="today()">🌸 今日の一問</button>
+<button class="sub" onclick="randomQ()">✨ ランダム</button>
+</div>
+</div>
+
+<div class="card">
+<h2>✨ 質問の種類</h2>
+<div class="row">
+<button class="chip" id="mImp" onclick="setMode('imp')">最重要15問</button>
+<button class="chip" id="mKako" onclick="setMode('kako')">過去問集</button>
+<button class="chip" id="mAll" onclick="setMode('all')">全問</button>
+<button class="chip" id="mCustom" onclick="setMode('custom')">自作</button>
+<button class="chip" id="mWeak" onclick="setMode('weak')">苦手△だけ</button>
+</div>
+<details class="fold" id="qListFold"><summary>🌸 質問一覧を開く（タップでその質問へ）</summary>
+<div class="list" id="qList"></div>
+</details>
+</div>
+
+<div class="card" id="practice">
+<span class="badge" id="badge"></span> <span class="badge badge2" id="src"></span>
+<div id="q"></div>
+<div class="row"><button class="sub" onclick="speak()">🔊 質問を読み上げ</button></div>
+
+<details id="hintBox"><summary>💡 ヒント（答えの型）</summary>
+<p>①まず一言で結論（「はい、私は〜です」）<br>②理由や具体例（エピソード）を話す<br>③最後に前向きな一言で締める</p>
+<p><small>長くなりすぎないこと。分からないことは素直に「分かりません」と言って大丈夫。</small></p>
+</details>
+
+<div class="tapTitle">👆 タップして答えてね 🎀</div>
+<p style="margin:4px 0"><small>当てはまるものをタップすると、下の結論・メモに入るよ。もう一度タップすると消えるよ。入った文は自由に直してOK。書かなくても、タップだけで答えの骨組みが作れるよ。</small></p>
+<div class="tapGroup">この質問の答えの材料</div>
+<div class="tapChips" id="tapChips"></div>
+<div class="tapGroup">答えの型（文の始まり）</div>
+<div class="tapChips" id="formChips"></div>
+<div class="row"><button class="sub" onclick="clearChips()">タップで入れた分を全部消す</button></div>
+
+<label for="conclusion">⭐ 結論（一言で）</label>
+<textarea id="conclusion" rows="2" placeholder="例：私はものづくりが好きです"></textarea>
+<label for="memo">🌱 キーワードメモ</label>
+<textarea id="memo" rows="4" placeholder="例：理由＝科学部で〜／具体例＝〜／締め＝〜したい"></textarea>
+<div class="row" style="margin-top:8px"><button class="sub" id="micBtn" onclick="micInput()">🎤 音声でメモ入力</button></div>
+<div id="micMsg"></div>
+
+<p><b>⭐ 自己評価</b></p>
+<div class="row rate">
+<button data-r="◎" onclick="rate('◎')">◎</button>
+<button data-r="○" onclick="rate('○')">○</button>
+<button data-r="△" onclick="rate('△')">△</button>
+</div>
+<p class="autoNote">入力は自動で保存されるよ。下のボタンは、声に出して練習した回数を記録する用だよ。</p>
+<div class="row" style="margin-top:12px"><button onclick="savePractice()">🌸 練習1回として記録</button></div>
+<div id="saveMsg"></div>
+<div class="followWrap" id="followBox">
+<h3>🌱 深掘り質問と回答</h3>
+<p style="margin:4px 0"><small>面接官に突っ込まれそうな質問だよ。下の欄にタップや音声で答えを入れておこう。自動で保存されるよ。</small></p>
+<div id="followList"></div>
+</div>
+
+<div class="aiWrap"><h3>✨ AI評価</h3><div class="aiText" id="aiEvalBox">まだ評価が届いてないよ</div></div>
+<div class="row" style="margin-top:14px"><button onclick="nextQ()">次の質問へ → 🌸</button></div>
+</div>
+
+<div class="card">
+<details class="fold" id="customFold" style="margin-top:0"><summary>✨ 自作質問を追加（開く）</summary>
+<textarea id="customQ" rows="2" placeholder="聞かれそうな質問を書いてね" style="margin-top:10px"></textarea>
+<div class="row" style="margin-top:8px"><button class="sub" onclick="addCustom()">質問を追加して練習</button></div>
+<div id="customMsg"></div>
+</details>
+</div>
+
+<div class="card">
+<h2>🎀 データの一括書き出し・取り込み</h2>
+<p><small>「一括書き出し」で、AI評価の依頼文＋質問・答えメモ・自己評価の一覧＋復元用データをまとめてコピーできるよ。そのままLINEやAIに貼れば評価を頼めて、同じ文を下の欄に貼れば取り込みもできるよ。</small></p>
+<div class="row"><button onclick="exportAll()">一括書き出し</button></div>
+<p class="statusLine" id="exportStatus"></p>
+<label for="dataBox">一括取り込み（書き出した文をそのまま貼り付け）</label>
+<textarea id="dataBox" rows="6" placeholder="ここに書き出した文をそのまま貼り付けてね"></textarea>
+<div class="row" style="margin-top:8px"><button onclick="importAll()">一括取り込み</button></div>
+<div id="dataMsg"></div>
+</div>
+
+<p><small>メモと自己評価はこの端末の中だけに保存されます。パソコンのデスクトップに置いてブラウザで開いても使えるよ。</small></p>
+</main>
+<script>
+const QS=[{"id": "c1", "q": "志望動機を教えてください。", "imp": true, "src": "最重要1"}, {"id": "c2", "q": "本校のアドミッションポリシーに対して自分がどのように当てはまるか教えてください。", "imp": true, "src": "最重要2"}, {"id": "c3", "q": "あなたの長所と短所について教えてください。", "imp": true, "src": "最重要3"}, {"id": "c4", "q": "学業以外のことで個人的に努力したことや、成果を出したことを教えてください。", "imp": true, "src": "最重要4"}, {"id": "c5", "q": "周囲の人と一緒に、何かを頑張った経験について教えてください。", "imp": true, "src": "最重要5"}, {"id": "c6", "q": "数学は好きですか？また、そのように思う理由を教えてください。", "imp": true, "src": "最重要6"}, {"id": "c7", "q": "高専に入学してから、やりたいことや頑張りたいことはなんですか？", "imp": true, "src": "最重要7"}, {"id": "c8", "q": "将来の夢はなんですか？またそのために、今どんなことを頑張っていますか？", "imp": true, "src": "最重要8"}, {"id": "c9", "q": "ものづくりの経験はありますか？ある場合は、どのようなものを作りましたか？", "imp": true, "src": "最重要9"}, {"id": "c10", "q": "科学に関するニュースで、最近気になったものはありますか？", "imp": true, "src": "最重要10"}, {"id": "c11", "q": "もし推薦入試に不合格となってしまった場合は、その後どうしますか?", "imp": true, "src": "最重要11"}, {"id": "c12", "q": "普通高校や工業高校ではなく、高専を選んだ理由について教えてください。", "imp": true, "src": "最重要12"}, {"id": "c13", "q": "高専卒業後の進路はどのように考えていますか？", "imp": true, "src": "最重要13"}, {"id": "c14", "q": "高専入学後、困難に直面した時、どのように解決しようと思いますか？", "imp": true, "src": "最重要14"}, {"id": "c15", "q": "高専生は生徒ではなく、学生です。生徒と学生の違いについて、どう考えていますか？", "imp": true, "src": "最重要15"}, {"id": "q2", "q": "〇〇学科を志望した理由を教えてください。", "imp": false, "src": "過去問Q.2"}, {"id": "q5", "q": "中学校三年間で頑張ったことは何ですか？", "imp": false, "src": "過去問Q.5"}, {"id": "q6", "q": "Q.5で答えた、「中学校三年間で頑張ったこと」から得られたことはなんですか？", "imp": false, "src": "過去問Q.6"}, {"id": "q7", "q": "部活動（生徒会）について教えてください。", "imp": false, "src": "過去問Q.7"}, {"id": "q8", "q": "部活動（生徒会）の経験を通して学んだことについて教えてください。", "imp": false, "src": "過去問Q.8"}, {"id": "q9", "q": "部活動（生徒会）で大変だったことや、良かったことは何ですか？", "imp": false, "src": "過去問Q.9"}, {"id": "q10", "q": "Q.9で○○と言いましたが、具体的な出来事を教えてください。", "imp": false, "src": "過去問Q.10"}, {"id": "q11", "q": "（コース配属がある場合）入学後、どのコースに進みたいと考えていますか？", "imp": false, "src": "過去問Q.11"}, {"id": "q14", "q": "将来の夢を叶えるために今やっていることは何かありますか？", "imp": false, "src": "過去問Q.14"}, {"id": "q15", "q": "将来どのような研究をしたいと考えていますか？", "imp": false, "src": "過去問Q.15"}, {"id": "q16", "q": "卒業後は、大学と企業どちらでの研究を望んでいますか？", "imp": false, "src": "過去問Q.16"}, {"id": "q17", "q": "得意な教科について教えてください。", "imp": false, "src": "過去問Q.17"}, {"id": "q18", "q": "苦手な教科について教えてください。", "imp": false, "src": "過去問Q.18"}, {"id": "q19", "q": "入学後、自分が進んで学びたい教科は何ですか？", "imp": false, "src": "過去問Q.19"}, {"id": "q20", "q": "将来海外で活躍しようという希望はありますか？", "imp": false, "src": "過去問Q.20"}, {"id": "q21", "q": "留学や短期の海外研修に行ってみたいですか？", "imp": false, "src": "過去問Q.21"}, {"id": "q22", "q": "海外へ留学するとしたら、どこへ行きたいですか？", "imp": false, "src": "過去問Q.22"}, {"id": "q23", "q": "なぜ○○（留学先）に行きたいのですか？", "imp": false, "src": "過去問Q.23"}, {"id": "q24", "q": "もし外国の方に街で声かけられたらどうしますか？", "imp": false, "src": "過去問Q.24"}, {"id": "q25", "q": "高専に入学後、部活に入りたいと考えていますか？", "imp": false, "src": "過去問Q.25"}, {"id": "q26", "q": "（部活動に入るとしたら）部活動で頑張りたいことは何ですか？", "imp": false, "src": "過去問Q.26"}, {"id": "q28", "q": "その長所は学校生活で、どのように活かせますか？", "imp": false, "src": "過去問Q.28"}, {"id": "q29", "q": "自分の短所を教えてください。", "imp": false, "src": "過去問Q.29"}, {"id": "q30", "q": "その短所を改善するためにどのような事をしていますか？", "imp": false, "src": "過去問Q.30"}, {"id": "q31", "q": "あなたの趣味は何ですか？", "imp": false, "src": "過去問Q.31"}, {"id": "q32", "q": "あなたの特技は何ですか？", "imp": false, "src": "過去問Q.32"}, {"id": "q33", "q": "本校に入学後の通学方法について教えてください。", "imp": false, "src": "過去問Q.33"}, {"id": "q34", "q": "（電車通学をする場合）電車での通学時間が長いですが、その時間はどのようにして過ごしますか？", "imp": false, "src": "過去問Q.34"}, {"id": "q35", "q": "寮に入る予定はありますか？", "imp": false, "src": "過去問Q.35"}, {"id": "q36", "q": "（寮に入る場合）高専で学んでいく上で、寮生活はどうプラスになりますか？", "imp": false, "src": "過去問Q.36"}, {"id": "q37", "q": "勉強していて、分からない問題があった時はどうしますか？", "imp": false, "src": "過去問Q.37"}, {"id": "q38", "q": "日常生活の中で気になったことについて、自分から調べますか？", "imp": false, "src": "過去問Q.38"}, {"id": "q39", "q": "環境問題について、どのような事に興味がありますか？", "imp": false, "src": "過去問Q.39"}, {"id": "q40", "q": "環境問題以外で興味のあるニュースについて教えてください。", "imp": false, "src": "過去問Q.40"}, {"id": "q42", "q": "今自分が注目している科学技術について教えてください。", "imp": false, "src": "過去問Q.42"}, {"id": "q43", "q": "ボランティア活動をした事はありますか？", "imp": false, "src": "過去問Q.43"}, {"id": "q44", "q": "今後どのようなボランティア活動をしたいですか？", "imp": false, "src": "過去問Q.44"}, {"id": "q45", "q": "あなたの思う科学技術のいい点と悪い点を教えてください。", "imp": false, "src": "過去問Q.45"}, {"id": "q46", "q": "科学技術の悪い点はどうしたら改善できますか？", "imp": false, "src": "過去問Q.46"}, {"id": "q47", "q": "これから世の中に必要となってくる技術は何があると思いますか？", "imp": false, "src": "過去問Q.47"}, {"id": "q48", "q": "身近な科学技術の例について教えてください。", "imp": false, "src": "過去問Q.48"}, {"id": "q49", "q": "どのような技術者になりたいですか？", "imp": false, "src": "過去問Q.49"}, {"id": "q50", "q": "技術者に必要な工学以外の専門的な知識はあると思いますか？", "imp": false, "src": "過去問Q.50"}, {"id": "q51", "q": "あなたが考える技術者とは何ですか？", "imp": false, "src": "過去問Q.51"}, {"id": "q52", "q": "工学以外で自分が興味ある分野はなんですか？", "imp": false, "src": "過去問Q.52"}, {"id": "q53", "q": "中学校の技術のプログラミングの授業について、やってみてどうでしたか？", "imp": false, "src": "過去問Q.53"}, {"id": "q54", "q": "入学後、学んだ技術で何か作りたいものはありますか？", "imp": false, "src": "過去問Q.54"}, {"id": "q55", "q": "本校のアドミッションポリシーを知っていますか？", "imp": false, "src": "過去問Q.55"}, {"id": "q57", "q": "学校のホームページを見ましたか？また、その中で何が印象に残っていますか？", "imp": false, "src": "過去問Q.57"}, {"id": "q58", "q": "グローバル化が進んでいくなかで、どんな事が必要だと思いますか？", "imp": false, "src": "過去問Q.58"}, {"id": "q59", "q": "新型コロナウィルス感染症が大流行し、社会に大きな影響を及ぼしましたが、その中であたなが何か感じたことはありますか？", "imp": false, "src": "過去問Q.59"}, {"id": "q60", "q": "科学技術についてあなたが一番伝えたいことは何ですか？", "imp": false, "src": "過去問Q.60"}, {"id": "q61", "q": "家族とは普段どんな会話をしていますか？", "imp": false, "src": "過去問Q.61"}, {"id": "q62", "q": "技術者の問題点とはなんですか？またそれを踏まえて将来的に技術者はどうあるべきだと思いますか？", "imp": false, "src": "過去問Q.62"}, {"id": "q64", "q": "勉強以外で頑張ったことから、学んだ事は何ですか？", "imp": false, "src": "過去問Q.64"}, {"id": "q66", "q": "最近自分でやったモノ作りはなんですか？", "imp": false, "src": "過去問Q.66"}, {"id": "q67", "q": "Chat GPTについて知っている事を教えてください。", "imp": false, "src": "過去問Q.67"}, {"id": "q68", "q": "Chat GPTをどのように活用していきたいですか？", "imp": false, "src": "過去問Q.68"}, {"id": "q69", "q": "オープンキャンパスで興味を持ったことは何ですか？", "imp": false, "src": "過去問Q.69"}, {"id": "q70", "q": "部活動と勉強の両立についてあなたの考えを教えてください。", "imp": false, "src": "過去問Q.70"}, {"id": "q71", "q": "進路を決めるうえで誰に相談しましたか？", "imp": false, "src": "過去問Q.71"}, {"id": "q72", "q": "入学後あなたが一番頑張りたいことは何ですか？", "imp": false, "src": "過去問Q.72"}, {"id": "q73", "q": "どうやって〇〇高専を知りましたか？", "imp": false, "src": "過去問Q.73"}, {"id": "q74", "q": "将来作りたいものはなんですか？", "imp": false, "src": "過去問Q.74"}, {"id": "q75", "q": "興味、関心を持っている科学技術はなんですか？", "imp": false, "src": "過去問Q.75"}, {"id": "q76", "q": "Q.75の質問について、その理由を教えてください。", "imp": false, "src": "過去問Q.76"}, {"id": "q77", "q": "将来あった方がいいと思うものは何ですか？", "imp": false, "src": "過去問Q.77"}, {"id": "q78", "q": "AIをどのように実社会に活用したいですか？", "imp": false, "src": "過去問Q.78"}, {"id": "q79", "q": "今後日本にどのような取り組みを求めますか？", "imp": false, "src": "過去問Q.79"}, {"id": "q80", "q": "AIが作文を行う際のメリット・デメリットは何だと思いますか？", "imp": false, "src": "過去問Q.80"}, {"id": "q81", "q": "人間が作文を行うメリットは何ですか？", "imp": false, "src": "過去問Q.81"}, {"id": "q82", "q": "あなたが思う、これだけは誰にも負けないと思う所は何ですか？", "imp": false, "src": "過去問Q.82"}, {"id": "q83", "q": "未来の自分はどうなっていると思いますか？", "imp": false, "src": "過去問Q.83"}, {"id": "q84", "q": "高専で身につけたいスキルや能力はありますか？", "imp": false, "src": "過去問Q.84"}, {"id": "q85", "q": "好きな単元や教科を２つあげてください。", "imp": false, "src": "過去問Q.85"}, {"id": "q86", "q": "学校以外であなたが興味ある活動に参加したことはありますか？", "imp": false, "src": "過去問Q.86"}, {"id": "q87", "q": "あなたが伸ばしたいと思う能力はなんですか？", "imp": false, "src": "過去問Q.87"}, {"id": "q88", "q": "エンジニアとして大切なことは何ですか？", "imp": false, "src": "過去問Q.88"}, {"id": "q89", "q": "教育のデジタル化について、いい点と悪い点を教えてください。", "imp": false, "src": "過去問Q.89"}, {"id": "q91", "q": "友人とした会話の中で印象に残っている事はなんですか？", "imp": false, "src": "過去問Q.91"}, {"id": "q92", "q": "将来はどんな人になりたいですか？または、どんな職業につきたいですか？", "imp": false, "src": "過去問Q.92"}, {"id": "q94", "q": "今後の日本にどのような事を期待しますか？", "imp": false, "src": "過去問Q.94"}, {"id": "q95", "q": "あなたが住んでいる街について端的に教えてください。", "imp": false, "src": "過去問Q.95"}, {"id": "q96", "q": "世のため人のため、自然のために自分ができる事は何だと思いますか？", "imp": false, "src": "過去問Q.96"}, {"id": "q98", "q": "最近気になっている情報関連のニュースはなんですか？", "imp": false, "src": "過去問Q.98"}, {"id": "q99", "q": "円安についてあなたはどう思いますか？", "imp": false, "src": "過去問Q.99"}, {"id": "q100", "q": "メディアはどれくらい正確だと思いますか？", "imp": false, "src": "過去問Q.100"}];
+let mode='imp',cur=null,recog=null;
+const APP_VERSION=8,APP_VERSION_LABEL='v8',APP_UPDATED='2026-12-29';
+let storageOK=true,storageWarnMsg='',suppressDirty=false,dirty=false,lastSavedAt=null;
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){storageOK=false;return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){storageOK=false;showStorageWarn('保存できなかったよ。この画面を閉じると入力が消えるかもしれないから、下の「一括書き出し」でコピーしてバックアップしてね。Chromeで開き直すのもおすすめだよ。');return false}}
+function lsTest(){try{localStorage.setItem('rinQAtest','1');localStorage.removeItem('rinQAtest');return true}catch(e){return false}}
+if(!lsTest()){storageOK=false;storageWarnMsg='この開き方だと保存ができないみたい（LINEの中のブラウザやプライベートモードだと保存できないことがあるよ）。右上のメニューからChromeで開いてね。今の入力は、下の「一括書き出し」でコピーしてバックアップしてね。'}
+function safeParse(raw,label){if(!raw)return{};try{const o=JSON.parse(raw);return(o&&typeof o==='object'&&!Array.isArray(o))?o:{}}catch(e){storageWarnMsg='保存データが壊れていたので読み込めなかったよ（'+label+'）。新しい入力は保存できるけど、前のデータは「一括取り込み」で戻してね。';return{}}}
+const store=safeParse(lsGet('rinQA'),'答え');
+let extra=safeParse(lsGet('rinQAextra'),'自作質問');
+let meta=safeParse(lsGet('rinQAmeta'),'状態');
+if(!Array.isArray(extra.customQuestions))extra.customQuestions=[];
+function allQs(){return QS.concat(extra.customQuestions)}
+function fmtTime(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function showStorageWarn(msg){const el=document.getElementById('storageWarn');if(el){el.style.display='block';el.textContent='⚠️ '+msg}}
+function renderStatus(){
+ const vl=document.getElementById('verLine');if(vl)vl.textContent='バージョン '+APP_VERSION_LABEL+'（'+APP_UPDATED+'更新）・パパと同じ版か確認してね';
+ const parts=[];
+ parts.push(lastSavedAt?'最後に保存：'+fmtTime(lastSavedAt):'入力すると自動で保存されるよ');
+ parts.push(meta.lastExportAt?'最後に書き出し：'+fmtTime(meta.lastExportAt):'まだ書き出してないよ');
+ if(dirty)parts.push('⚠️ まだパパに送ってない変更があるよ');
+ const t=parts.join('／');
+ const sl=document.getElementById('statusLine');if(sl)sl.textContent=t;
+ const es=document.getElementById('exportStatus');if(es)es.textContent=t;
+ if(storageWarnMsg)showStorageWarn(storageWarnMsg);
+}
+function markDirty(){if(suppressDirty)return;dirty=true;renderStatus()}
+function saveMeta(){lsSet('rinQAmeta',JSON.stringify(meta));renderStatus()}
+function applyGuide(){
+ const closed=!!meta.guideClosed;
+ const body=document.getElementById('guideBody'),btn=document.getElementById('guideToggle'),card=document.getElementById('guideCard');
+ if(body)body.style.display=closed?'none':'';
+ if(btn)btn.textContent=closed?'使い方を開く':'小さくする';
+ if(card)card.classList.toggle('small',closed);
+}
+function toggleGuide(){meta.guideClosed=!meta.guideClosed;saveMeta();applyGuide()}
+function saveStore(){const ok=lsSet('rinQA',JSON.stringify(store));if(ok)lastSavedAt=new Date().toISOString();markDirty();progress();renderStatus();return ok}
+function saveExtra(){const ok=lsSet('rinQAextra',JSON.stringify(extra));if(ok)lastSavedAt=new Date().toISOString();markDirty();renderStatus();return ok}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='まだ書き出してない変更があるよ。閉じる前に一括書き出しでパパに送ってね。'}});
+function pool(){
+ if(mode==='imp')return QS.filter(x=>x.imp);
+ if(mode==='kako')return QS.filter(x=>!x.imp);
+ if(mode==='custom')return extra.customQuestions.slice();
+ if(mode==='weak')return allQs().filter(x=>store[x.id]&&store[x.id].rate==='△');
+ return allQs();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// ---- 入力欄の高さ自動調整（内容が一見で全部見えるように） ----
+function autoGrow(el){
+ if(!el||el.tagName!=='TEXTAREA')return;
+ const maxH=el.id==='dataBox'?Math.max(240,Math.round(window.innerHeight*0.55)):Infinity;
+ el.style.height='auto';
+ const need=el.scrollHeight+4; // scrollHeightはpadding込み・border(上下2pxずつ)を含まない
+ el.style.height=Math.min(need,maxH)+'px';
+ el.style.overflowY=need>maxH?'auto':'hidden';
+}
+function autoGrowAll(){document.querySelectorAll('textarea').forEach(autoGrow)}
+window.addEventListener('resize',()=>requestAnimationFrame(autoGrowAll));
+window.addEventListener('orientationchange',()=>setTimeout(autoGrowAll,150));
+function renderList(){
+ const p=pool(),el=document.getElementById('qList');
+ if(!p.length){el.innerHTML='<p><small>'+(mode==='custom'?'自作質問はまだないよ。下で追加してね。':mode==='weak'?'△を付けた質問がここに出るよ。':'この条件の質問はないよ。')+'</small></p>';return}
+ el.innerHTML=p.map(x=>{const v=store[x.id]||{};return '<button onclick="showById(\''+x.id+'\')">'+esc(x.src)+'　'+esc(x.q)+(v.rate?'　［'+v.rate+'］':'')+'</button>'}).join('');
+}
+function showById(id){const item=allQs().find(x=>x.id===id);if(item){show(item);document.getElementById('practice').scrollIntoView({behavior:'smooth'})}}
+function show(item){
+ if(!item){document.getElementById('q').textContent='この条件の質問はまだありません。';cur=null;renderTapChips();renderFollowups();renderAiEval();renderList();progress();autoGrowAll();return}
+ cur=item;
+ document.getElementById('q').textContent=item.q;
+ document.getElementById('badge').textContent=item.imp?'★ 最重要15問':(item.src==='自作'?'自作質問':'過去問');
+ document.getElementById('src').textContent=item.src;
+ const v=store[item.id]||{};
+ document.getElementById('conclusion').value=v.conclusion||'';
+ document.getElementById('memo').value=v.memo||'';
+ document.querySelectorAll('.rate button').forEach(b=>b.classList.toggle('sel',v.rate===b.dataset.r));
+ document.getElementById('saveMsg').textContent=v.count?'この質問は'+v.count+'回練習したよ。':'';
+ document.getElementById('micMsg').textContent='';
+ renderTapChips();
+ renderFollowups();
+ renderAiEval();
+ renderList();progress();
+ autoGrowAll();requestAnimationFrame(autoGrowAll);
+}
+function setMode(m){
+ mode=m;
+ const map={imp:'mImp',kako:'mKako',all:'mAll',custom:'mCustom',weak:'mWeak'};
+ Object.values(map).forEach(id=>document.getElementById(id).classList.remove('on'));
+ document.getElementById(map[m]).classList.add('on');
+ show(pool()[0]);
+}
+function nextQ(){const p=pool();if(!p.length)return show(null);const i=cur?p.findIndex(x=>x.id===cur.id):-1;show(p[(i+1)%p.length]);document.getElementById('practice').scrollIntoView({behavior:'smooth'})}
+function randomQ(){const p=pool();if(p.length){show(p[Math.floor(Math.random()*p.length)]);document.getElementById('practice').scrollIntoView({behavior:'smooth'})}}
+function today(){
+ const p=QS.filter(x=>x.imp);const day=Math.floor(Date.now()/86400000);
+ mode='imp';
+ ['mImp','mKako','mAll','mCustom','mWeak'].forEach(id=>document.getElementById(id).classList.remove('on'));
+ document.getElementById('mImp').classList.add('on');
+ show(p[day%p.length]);
+ document.getElementById('practice').scrollIntoView({behavior:'smooth'});
+}
+let ttsUnlocked=false;
+function unlockTTS(){if(ttsUnlocked||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(' ');u.lang='ja-JP';u.volume=0;speechSynthesis.speak(u);ttsUnlocked=true}catch(e){}}
+document.addEventListener('pointerdown',unlockTTS,{once:true});
+function speak(){if(!cur||!('speechSynthesis' in window))return;if(ttsUnlocked)speechSynthesis.cancel();else unlockTTS();const u=new SpeechSynthesisUtterance(cur.q);u.lang='ja-JP';u.rate=0.95;speechSynthesis.speak(u);ttsUnlocked=true}
+function entry(){if(!cur)return null;store[cur.id]=store[cur.id]||{};return store[cur.id]}
+
+// ---- AI評価 ----
+function aiEvalOf(v){
+ if(!v)return null;
+ const raw=v.aiEval||v.aiEvaluation||v.evaluation||v.aiCheck||v.feedback||v.review||v.ai||null;
+ if(!raw)return null;
+ if(typeof raw==='string')return raw.trim()?{text:raw.trim(),at:v.aiEvalAt||v.evaluatedAt||''}:null;
+ if(typeof raw==='object'){
+  const parts=[];
+  if(raw.text)parts.push(String(raw.text));
+  if(raw.good)parts.push('良い点：'+raw.good);
+  if(raw.goods)parts.push('良い点：'+(Array.isArray(raw.goods)?raw.goods.join('／'):raw.goods));
+  if(raw.improve)parts.push('直す点：'+raw.improve);
+  if(raw.improvements)parts.push('直す点：'+(Array.isArray(raw.improvements)?raw.improvements.join('／'):raw.improvements));
+  if(raw.followup)parts.push('深掘り質問：'+raw.followup);
+  if(raw.followUp)parts.push('深掘り質問：'+raw.followUp);
+  if(raw.score!=null)parts.push('点数：'+raw.score);
+  const text=parts.join(String.fromCharCode(10)).trim();
+  return text?{text:text,at:raw.at||raw.date||raw.evaluatedAt||v.aiEvalAt||''}:null;
+ }
+ return null;
+}
+function renderAiEval(){
+ const box=document.getElementById('aiEvalBox');if(!box)return;
+ if(!cur){box.textContent='まだ評価が届いてないよ';return}
+ const ev=aiEvalOf(store[cur.id]||{});
+ box.textContent=ev?(ev.text+(ev.at?String.fromCharCode(10)+'（評価日時：'+fmtTime(ev.at)+'）':'')):'まだ評価が届いてないよ。答えを一括書き出しでパパに送ると、AI評価が返ってくるよ。';
+}
+
+// ---- 深掘り質問と回答 ----
+const FOLLOWUPS=[
+ '具体的な出来事を教えてください。',
+ 'なぜそう思うのですか？',
+ 'それを高専でどう活かしますか？',
+ '最近調べたこと／気になったニュースはありますか？'
+];
+const FOLLOW_CHIPS=[
+ ['具体的には〜です','その時〜しました','困ったのは〜です','工夫したのは〜です'],
+ ['理由は〜です','きっかけは〜です','例えば〜です'],
+ ['高専では〜に活かしたいです','実験・研究で活かしたいです','友達と協力して〜したいです'],
+ ['最近気になったのは〜です','調べたら〜でした','植物・環境のニュースです','AIのニュースです']
+];
+function followAnswer(v,i){
+ if(!v||!v.follow)return'';
+ const f=Array.isArray(v.follow)?v.follow[i]:v.follow[String(i)];
+ if(!f)return'';
+ return typeof f==='string'?f:(f.a||f.answer||f.text||'');
+}
+function hasFollow(v){return FOLLOWUPS.some((q,i)=>followAnswer(v,i).trim())}
+function renderFollowups(){
+ const box=document.getElementById('followList');
+ if(!box)return;
+ if(!cur){box.innerHTML='';return}
+ const v=store[cur.id]||{};
+ box.innerHTML=FOLLOWUPS.map((q,i)=>{
+  const chips=FOLLOW_CHIPS[i].map((t,j)=>'<button type="button" class="tapchip form small'+(followAnswer(v,i).includes(t)?' on':'')+'" onclick="tapFollowChip('+i+','+j+')">'+esc(t)+'</button>').join('');
+  return '<div class="followItem"><p class="followQ">'+(i+1)+'. '+esc(q)+'</p>'
+   +'<div class="tapChips">'+chips+'</div>'
+   +'<textarea rows="3" id="followA'+i+'" placeholder="タップか音声で答えを入れてね" oninput="followInput('+i+',this.value)">'+esc(followAnswer(v,i))+'</textarea>'
+   +'<div class="row"><button type="button" class="sub" id="followMic'+i+'" onclick="micFollow('+i+')">🎤 音声で入力</button></div>'
+   +'<div id="followMicMsg'+i+'" style="font-size:14px;color:#14532d;margin-top:6px"></div></div>';
+ }).join('');
+ box.querySelectorAll('textarea').forEach(autoGrow);
+}
+function followInput(i,val){
+ const v=entry();if(!v)return;
+ if(!v.follow||typeof v.follow!=='object')v.follow={};
+ if(Array.isArray(v.follow)){const o={};v.follow.forEach((f,k)=>{o[String(k)]=f});v.follow=o}
+ v.follow[String(i)]={q:FOLLOWUPS[i],a:val};
+ saveStore();
+ autoGrow(document.getElementById('followA'+i));
+ // チップのON/OFFだけ更新（入力欄は作り直さない）
+ const item=document.querySelectorAll('.followItem')[i];
+ if(item)item.querySelectorAll('.tapchip').forEach((b,j)=>b.classList.toggle('on',val.includes(FOLLOW_CHIPS[i][j])));
+}
+function tapFollowChip(i,j){
+ const el=document.getElementById('followA'+i);if(!el)return;
+ const text=FOLLOW_CHIPS[i][j];
+ if(el.value.includes(text))el.value=removeFragment(el.value,text);
+ else el.value=el.value.trim()?el.value.replace(/[／。\s]+$/,'')+'／'+text:text;
+ el.dispatchEvent(new Event('input'));
+}
+document.getElementById('memo').addEventListener('input',e=>{autoGrow(e.target);const v=entry();if(v){v.memo=e.target.value;saveStore()}renderTapChips()});
+document.getElementById('conclusion').addEventListener('input',e=>{autoGrow(e.target);const v=entry();if(v){v.conclusion=e.target.value;saveStore()}renderTapChips()});
+document.getElementById('dataBox').addEventListener('input',e=>autoGrow(e.target));
+document.getElementById('customQ').addEventListener('input',e=>autoGrow(e.target));
+
+// ---- タップして答えてね ----
+function C(label,text,to){return{label:label,text:text,to:to||'memo'}}
+const FORM_CHIPS=[
+ C('私が頑張ったのは〜です','私が頑張ったのは〜です','conclusion'),
+ C('理由は〜です','理由は〜です'),
+ C('例えば〜です','例えば〜です'),
+ C('その経験から〜を学びました','その経験から〜を学びました'),
+ C('入学後は〜したいです','入学後は〜したいです'),
+ C('将来は〜になりたいです','将来は〜になりたいです')
+];
+const IMP_CHIPS={
+ c1:[C('植物の成分に興味','植物の成分に興味があります','conclusion'),C('実験・ものづくりが好き','実験やものづくりが好きです','conclusion'),C('物質系で学びたい','物質系の分野で学びたいです'),C('5年間じっくり学べる','5年間じっくり専門を学べることに魅力を感じました'),C('大学編入も考えたい','将来は大学への編入も考えたいです')],
+ c2:[C('ものづくりが好き','ものづくりが好きです','conclusion'),C('自分から調べる','気になったことは自分から調べます'),C('人と協力できる','周りの人と協力して取り組めます'),C('科学部・生徒会の経験','科学部や生徒会で頑張ってきました'),C('発表が得意','プレゼンテーションが得意です')],
+ c3:[C('長所：発表・伝える力','私の長所は、人に伝える力です','conclusion'),C('長所：コツコツ続けられる','決めたことをコツコツ続けられます'),C('長所：協力できる','周りと協力できます'),C('短所：心配性','短所は心配性なところです'),C('短所は準備でカバー','短所は早めの準備でカバーしています')],
+ c4:[C('プレゼン大会で優勝','プレゼンテーション大会で優勝しました','conclusion'),C('科学部の活動','科学部の活動に力を入れました'),C('生徒会の仕事','生徒会の仕事を頑張りました'),C('学級委員','学級委員としてクラスをまとめました'),C('テニス','テニスを頑張りました')],
+ c5:[C('生徒会で協力','生徒会でみんなと協力しました','conclusion'),C('科学部で実験','科学部でみんなで実験しました'),C('学級委員として','学級委員としてクラスで取り組みました'),C('役割分担した','役割分担をして進めました'),C('意見を聞いてまとめた','みんなの意見を聞いてまとめました')],
+ c6:[C('数学は好き','はい、数学は好きです','conclusion'),C('答えがはっきり出る','答えがはっきり出るところが好きです'),C('考えるのが楽しい','解き方を考えるのが楽しいです'),C('難しい問題もある','難しい問題で苦労することもあります'),C('分からない所は復習','分からない所は復習して解き直します')],
+ c7:[C('実験をたくさんしたい','実験をたくさんしたいです','conclusion'),C('物質系の勉強','物質系の勉強を頑張りたいです'),C('部活にも入りたい','部活動にも入りたいです'),C('資格・検定に挑戦','資格や検定にも挑戦したいです'),C('友達と研究したい','友達と一緒に研究したいです')],
+ c8:[C('植物成分を活かす仕事','植物の成分を活かす仕事がしたいです','conclusion'),C('研究者・技術者','将来は研究者・技術者になりたいです'),C('大学編入も視野に','大学への編入も考えています'),C('今は理科・数学を頑張る','今は理科と数学を頑張っています'),C('ニュースを調べている','科学のニュースを調べています')],
+ c9:[C('科学部で作った','科学部でものづくりをしました','conclusion'),C('自由研究で作った','自由研究で作りました'),C('技術の授業で作った','技術の授業で作りました'),C('工夫した点がある','工夫した点があります'),C('失敗から学んだ','失敗から学んだことがあります')],
+ c10:[C('環境・植物のニュース','環境や植物に関するニュースが気になりました','conclusion'),C('AIのニュース','AIに関するニュースが気になりました'),C('宇宙・ロケット','宇宙やロケットのニュースが気になりました'),C('自分で調べた','気になって自分で調べました'),C('生活に役立つ技術','生活に役立つ技術に興味があります')],
+ c11:[C('学力入試で再挑戦','学力入試で再挑戦します','conclusion'),C('併願校も頑張る','併願校の勉強も続けます'),C('あきらめない','あきらめずに勉強を続けます'),C('高専への気持ちは変わらない','高専で学びたい気持ちは変わりません')],
+ c12:[C('専門を早く学べる','専門分野を早く学べるからです','conclusion'),C('実験・実習が多い','実験や実習が多いことに魅力を感じました'),C('5年間じっくり','5年間じっくり学べます'),C('ものづくりが好き','ものづくりが好きです'),C('大学編入の道もある','大学への編入の道もあります')],
+ c13:[C('大学編入を考えたい','大学への編入を考えたいです','conclusion'),C('高専の専攻科も候補','専攻科も候補です'),C('企業で技術者として働く','企業で技術者として働きたいです'),C('研究を続けたい','研究を続けたいです'),C('まだ決めていない','まだ決めていませんが、学びながら決めたいです')],
+ c14:[C('まず自分で調べる','まず自分で調べます','conclusion'),C('先生や友達に聞く','先生や友達に相談します'),C('あきらめずに続ける','あきらめずに続けます'),C('計画を立て直す','計画を立て直して取り組みます')],
+ c15:[C('自分で学ぶ姿勢','学生は自分から学ぶ姿勢が大切だと思います','conclusion'),C('責任を持つ','自分の行動に責任を持つことが違います'),C('自由な分、自律が必要','自由が多い分、自律が必要です'),C('将来を見て学ぶ','将来の目標を持って学ぶことが大切です')]
+};
+function chipsFor(item){
+ if(!item)return[];
+ if(IMP_CHIPS[item.id])return IMP_CHIPS[item.id];
+ const q=item.q;
+ const has=(...ws)=>ws.some(w=>q.includes(w));
+ if(has('寮','通学','電車'))return[C('電車で通学','電車で通学します','conclusion'),C('寮も考えたい','寮に入ることも考えたいです'),C('通学時間は勉強に使う','通学時間は勉強や読書に使います'),C('早起きして通う','早起きして通います'),C('寮生活で自立したい','寮生活で自立したいです')];
+ if(has('海外','留学','グローバル','外国'))return[C('海外に行ってみたい','海外に行ってみたいです','conclusion'),C('英語を頑張っている','英語の勉強を頑張っています'),C('短期研修に興味','短期の海外研修に興味があります'),C('英語で話せるようになりたい','英語で話せるようになりたいです'),C('身振りでも伝えようとする','身振り手振りでも伝えようとします')];
+ if(has('長所','短所','趣味','特技','負けない','伸ばしたい'))return[C('長所：伝える力','私の長所は人に伝える力です','conclusion'),C('長所：続けられる','コツコツ続けられます'),C('短所：心配性','短所は心配性なところです'),C('短所は準備でカバー','早めの準備でカバーしています'),C('趣味：テニス・植物','趣味はテニスや植物を育てることです'),C('学校生活で活かす','学校生活でも活かせます')];
+ if(has('部活動','部活','生徒会','頑張った','努力','両立'))return[C('科学部の活動','科学部の活動を頑張りました','conclusion'),C('生徒会の仕事','生徒会の仕事を頑張りました'),C('学級委員','学級委員として頑張りました'),C('テニス','テニスを頑張りました'),C('協力して取り組んだ','みんなと協力して取り組みました'),C('勉強と両立した','勉強と両立しました'),C('そこから学んだこと','その経験から学んだことがあります')];
+ if(has('教科','数学','勉強','分からない問題','単元'))return[C('理科が好き','理科が好きです','conclusion'),C('数学が好き','数学が好きです'),C('実験が楽しい','実験が楽しいです'),C('苦手は復習する','苦手な所は復習して解き直します'),C('まず自分で考える','分からない問題はまず自分で考えます'),C('先生に質問する','それでも分からなければ先生に質問します')];
+ if(has('志望','学科','コース','選んだ理由','知りました','ホームページ','オープンキャンパス','アドミッション'))return[C('植物の成分に興味','植物の成分に興味があります','conclusion'),C('物質系に進みたい','物質系のコースに進みたいです'),C('実験・ものづくりが好き','実験やものづくりが好きです'),C('ホームページで見た','ホームページで見て興味を持ちました'),C('オープンキャンパスで見た','オープンキャンパスで見て魅力を感じました'),C('5年間じっくり学べる','5年間じっくり専門を学べます')];
+ if(has('将来','夢','進路','研究','技術者','エンジニア','職業','作りたい','スキル','能力','未来'))return[C('植物成分を活かす仕事','植物の成分を活かす仕事がしたいです','conclusion'),C('研究者・技術者になりたい','将来は研究者・技術者になりたいです'),C('大学編入も考えたい','大学への編入も考えたいです'),C('人の役に立つものを作りたい','人の役に立つものを作りたいです'),C('今、理科・数学を頑張っている','そのために今、理科と数学を頑張っています'),C('コミュニケーションも大切','技術者には伝える力も大切だと思います')];
+ if(has('ニュース','環境','科学技術','AI','Chat','デジタル','メディア','円安','コロナ','世の中','日本','技術','情報'))return[C('環境問題に興味','環境問題に興味があります','conclusion'),C('植物・生物のニュース','植物や生物のニュースが気になります'),C('AIは便利だが注意も必要','AIは便利ですが、使い方に注意が必要です'),C('自分で調べて確かめる','情報は自分で調べて確かめることが大切です'),C('技術は人の役に立つべき','技術は人の役に立つべきだと思います'),C('良い点と悪い点がある','良い点と悪い点の両方があります')];
+ if(has('ものづくり','モノ作り','作った','プログラミング'))return[C('科学部で作った','科学部でものづくりをしました','conclusion'),C('自由研究で作った','自由研究で作りました'),C('技術の授業で作った','技術の授業で作りました'),C('工夫した点','工夫した点があります'),C('失敗から学んだ','失敗から学んだことがあります')];
+ if(has('ボランティア','世のため','街','家族','友人','会話','相談'))return[C('家族とよく話す','家族とよく話します','conclusion'),C('進路は家族に相談した','進路は家族に相談しました'),C('人の役に立ちたい','人の役に立ちたいです'),C('地域の活動に興味','地域の活動に興味があります')];
+ return[C('はい、あります','はい、あります','conclusion'),C('具体的には〜です','具体的には〜です'),C('理由は〜です','理由は〜です'),C('高専で活かしたい','高専でも活かしたいです')];
+}
+function fieldEl(to){return document.getElementById(to==='conclusion'?'conclusion':'memo')}
+function chipOn(chip){return fieldEl(chip.to).value.includes(chip.text)}
+function renderTapChips(){
+ const box=document.getElementById('tapChips'),fbox=document.getElementById('formChips');
+ if(!box||!fbox)return;
+ if(!cur){box.innerHTML='';fbox.innerHTML='';return}
+ box.innerHTML=chipsFor(cur).map((c,i)=>'<button type="button" class="tapchip'+(chipOn(c)?' on':'')+'" onclick="tapChip('+i+',false)">'+esc(c.label)+'</button>').join('');
+ fbox.innerHTML=FORM_CHIPS.map((c,i)=>'<button type="button" class="tapchip form'+(chipOn(c)?' on':'')+'" onclick="tapChip('+i+',true)">'+esc(c.label)+'</button>').join('');
+}
+function removeFragment(val,text){
+ let v=val;
+ [text+'／',text+'。','／'+text,'。'+text,text].forEach(p=>{v=v.split(p).join('')});
+ return v.replace(/^[／。\s]+/,'').replace(/[／。\s]+$/,'').replace(/／{2,}/g,'／').replace(/。{2,}/g,'。');
+}
+function tapChip(i,isForm){
+ if(!cur)return;
+ const chip=isForm?FORM_CHIPS[i]:chipsFor(cur)[i];
+ if(!chip)return;
+ const el=fieldEl(chip.to);
+ if(el.value.includes(chip.text)){
+   el.value=removeFragment(el.value,chip.text);
+ }else{
+   const sep=chip.to==='conclusion'?'。':'／';
+   el.value=el.value.trim()?el.value.replace(/[／。\s]+$/,'')+sep+chip.text:chip.text;
+ }
+ el.dispatchEvent(new Event('input'));
+}
+function clearChips(){
+ if(!cur)return;
+ chipsFor(cur).concat(FORM_CHIPS).forEach(chip=>{
+   const el=fieldEl(chip.to);
+   if(el.value.includes(chip.text))el.value=removeFragment(el.value,chip.text);
+ });
+ document.getElementById('conclusion').dispatchEvent(new Event('input'));
+ document.getElementById('memo').dispatchEvent(new Event('input'));
+}
+
+function rate(r){const v=entry();if(!v)return;v.rate=r;saveStore();
+ document.querySelectorAll('.rate button').forEach(b=>b.classList.toggle('sel',r===b.dataset.r));renderList()}
+function savePractice(){
+ const v=entry();if(!v)return;
+ v.memo=document.getElementById('memo').value;
+ v.conclusion=document.getElementById('conclusion').value;
+ v.count=(v.count||0)+1;
+ v.updatedAt=new Date().toISOString();
+ saveStore();renderList();
+ document.getElementById('saveMsg').textContent=storageOK?('🌸 よく頑張ったね！保存したよ（この質問'+v.count+'回目）・自動保存もされてるよ ✨'):'⚠️ 保存できてないかもしれないよ。下の一括書き出しでコピーしてバックアップしてね。';
+}
+function progress(){
+ const all=allQs();
+ const done=all.filter(x=>store[x.id]&&store[x.id].rate).length;
+ const imp=QS.filter(x=>x.imp&&store[x.id]&&store[x.id].rate).length;
+ const totalCount=all.reduce((s,x)=>s+((store[x.id]||{}).count||0),0);
+ document.getElementById('statImp').textContent=imp+'/15';
+ document.getElementById('statAll').textContent=done+'/'+all.length;
+ document.getElementById('statCount').textContent=totalCount+'回';
+ document.getElementById('bar').value=all.length?Math.round(done/all.length*100):0;
+ const cheer=document.getElementById('cheerMsg');
+ if(cheer){
+  let msg;
+  if(imp>=15)msg='🎉 最重要15問コンプリート！すごい、自信を持ってね！';
+  else if(imp>=12)msg='🌸 あと少しで最重要15問コンプリート！';
+  else if(imp>=8)msg='✨ いい調子！半分を越えたよ！';
+  else if(imp>=4)msg='🎀 その調子！少しずつ積み重なってるよ！';
+  else if(done>0||totalCount>0)msg='🌱 いいスタート！一問ずつで大丈夫だよ！';
+  else msg='🌱 まずは今日の一問から始めよう！';
+  cheer.textContent=msg;
+ }
+}
+function micInput(){startMic(document.getElementById('memo'),document.getElementById('micBtn'),document.getElementById('micMsg'),'🎤 音声でメモ入力')}
+function micFollow(i){startMic(document.getElementById('followA'+i),document.getElementById('followMic'+i),document.getElementById('followMicMsg'+i),'🎤 音声で入力')}
+// ---- 音声入力（Android Chrome対策） ----
+// マイク許可状態はページ表示時に先に調べておく。タップ時にawaitで待つと
+// ユーザー操作から外れて認識が始まらないことがあるため。
+let micPerm='unknown'; // granted / prompt / denied / unknown
+let micSession=null;
+function refreshMicPerm(){
+ try{
+  if(navigator.permissions&&navigator.permissions.query){
+   navigator.permissions.query({name:'microphone'}).then(st=>{
+    micPerm=st.state;
+    st.onchange=()=>{micPerm=st.state};
+   }).catch(()=>{});
+  }
+ }catch(e){}
+}
+refreshMicPerm();
+const MIC_SETTINGS_HINT='Androidの「設定」→「アプリ」→「Chrome」→「権限」→「マイク」を「アプリの使用中のみ許可」にしてね（「毎回確認する」だと失敗することがあるよ）。';
+const MIC_KEYBOARD_HINT='欄をタップして、キーボードのマイクボタンから話す方法でも入力できるよ。';
+function micErrorText(code){
+ switch(code){
+  case 'not-allowed':return 'マイクの許可がもらえなかったよ。許可ダイアログで「許可」を選んでね。'+MIC_SETTINGS_HINT;
+  case 'service-not-allowed':return 'この開き方では音声入力が許可されてないみたい。'+MIC_SETTINGS_HINT;
+  case 'network':return 'ネットにつながってないみたい。音声入力はネット接続が必要だよ。Wi-Fiやモバイルデータを確認して、もう一度試してね。';
+  case 'no-speech':return '声が聞き取れなかったよ。もう少し大きな声で、もう一度話してみてね。';
+  case 'audio-capture':return 'マイクが見つからなかったよ。他のアプリがマイクを使っていないか確認してね。';
+  case 'language-not-supported':return '日本語の音声入力に対応していないみたい。';
+  case 'aborted':return '音声入力が途中で止まってしまったよ。もう一度試してね。';
+  default:return '音声入力が使えなかったよ（'+code+'）。';
+ }
+}
+function startMic(target,btn,msg,btnLabel){
+ if(!target||!btn||!msg)return;
+ // 聞き取り中・準備中にもう一度押したら止める
+ if(micSession){micSession.userStopped=true;const r=micSession.rec;if(r){try{r.stop()}catch(e){}}else finishMic(micSession);return}
+ if(!window.isSecureContext){
+  msg.textContent='ファイルで開くと音声入力が使えないよ。'+MIC_KEYBOARD_HINT;
+  target.focus();return;
+ }
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){msg.textContent='このブラウザでは音声認識が使えないみたい。'+MIC_KEYBOARD_HINT;target.focus();return}
+ const sess={target:target,btn:btn,msg:msg,label:btnLabel,rec:null,started:false,errored:false,userStopped:false,heard:'',base:target.value,timer:null};
+ micSession=sess;
+ btn.textContent='🎤 マイクを準備しています…（タップで止める）';
+ msg.textContent='🎤 マイクを準備しています…';
+ if(micPerm==='granted'){beginRec(sess,SR);return}
+ if(micPerm==='denied'){
+  msg.textContent='マイクが許可されていないよ。'+MIC_SETTINGS_HINT+MIC_KEYBOARD_HINT;
+  finishMic(sess);target.focus();return;
+ }
+ // 許可が未取得（prompt/unknown）: getUserMediaで許可ダイアログを出す
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+   stream.getTracks().forEach(t=>t.stop());
+   micPerm='granted';
+   if(sess.userStopped||micSession!==sess){finishMic(sess);return}
+   beginRec(sess,SR);
+  }).catch(err=>{
+   if(micSession!==sess)return;
+   const name=err&&err.name?err.name:'';
+   if(name==='NotAllowedError'||name==='SecurityError'){micPerm='denied';msg.textContent='マイクの許可がもらえなかったよ。'+MIC_SETTINGS_HINT+MIC_KEYBOARD_HINT}
+   else if(name==='NotFoundError'||name==='OverconstrainedError'){msg.textContent='マイクが見つからなかったよ。'+MIC_KEYBOARD_HINT}
+   else{msg.textContent='マイクを準備できなかったよ（'+name+'）。'+MIC_KEYBOARD_HINT}
+   finishMic(sess);target.focus();
+  });
+ }else{
+  beginRec(sess,SR);
+ }
+}
+function beginRec(sess,SR){
+ const rec=new SR();
+ sess.rec=rec;recog=rec;
+ rec.lang='ja-JP';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;
+ sess.timer=setTimeout(()=>{
+  if(sess.started||micSession!==sess)return;
+  sess.errored=true;
+  try{rec.abort()}catch(e){}
+  sess.msg.textContent='マイクが始まらなかったよ。'+MIC_SETTINGS_HINT+MIC_KEYBOARD_HINT;
+  finishMic(sess);
+ },8000);
+ rec.onstart=()=>{
+  sess.started=true;
+  if(sess.timer){clearTimeout(sess.timer);sess.timer=null}
+  sess.btn.textContent='🎤 聞き取り中…（タップで止める）';
+  sess.msg.textContent='話してね。';
+ };
+ rec.onresult=e=>{
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   const t=(e.results[i][0].transcript||'').trim();
+   if(!t)continue;
+   // Android Chromeは結果が累積して返ることがある。前の文字列で始まる結果は置き換える（二重化対策）
+   if(sess.heard&&t.indexOf(sess.heard)===0)sess.heard=t;
+   else if(sess.heard&&sess.heard.indexOf(t)===0){/* 同じ内容の再送は無視 */}
+   else sess.heard=sess.heard?sess.heard+' '+t:t;
+  }
+  if(sess.heard){
+   sess.target.value=sess.base?sess.base+' '+sess.heard:sess.heard;
+   sess.target.dispatchEvent(new Event('input'));autoGrow(sess.target);
+   sess.msg.textContent='入れたよ：「'+sess.heard+'」';
+  }
+ };
+ rec.onerror=e=>{
+  if(sess.userStopped)return;
+  sess.errored=true;
+  sess.msg.textContent=micErrorText(e.error)+MIC_KEYBOARD_HINT;
+  if(e.error==='not-allowed'||e.error==='service-not-allowed')micPerm='denied';
+  sess.target.focus();
+ };
+ rec.onend=()=>{
+  if(!sess.errored&&!sess.userStopped&&sess.started&&!sess.heard)sess.msg.textContent='聞き取れなかったよ。もう一度マイクボタンを押して話してみてね。'+MIC_KEYBOARD_HINT;
+  finishMic(sess);
+ };
+ try{rec.start()}catch(e){
+  sess.errored=true;
+  sess.msg.textContent='音声入力を開始できなかったよ。'+MIC_SETTINGS_HINT+MIC_KEYBOARD_HINT;
+  finishMic(sess);
+ }
+}
+function finishMic(sess){
+ if(sess.timer){clearTimeout(sess.timer);sess.timer=null}
+ if(micSession===sess)micSession=null;
+ if(recog===sess.rec)recog=null;
+ sess.btn.textContent=sess.label;
+}
+function addCustom(){
+ const input=document.getElementById('customQ');
+ const q=input.value.trim();
+ const msg=document.getElementById('customMsg');
+ if(!q){msg.textContent='質問を書いてね。';return}
+ const item={id:'custom-'+Date.now(),q:q,imp:false,src:'自作'};
+ extra.customQuestions.push(item);saveExtra();
+ input.value='';autoGrow(input);msg.textContent='追加したよ。';
+ mode='custom';
+ ['mImp','mKako','mAll','mCustom','mWeak'].forEach(id=>document.getElementById(id).classList.remove('on'));
+ document.getElementById('mCustom').classList.add('on');
+ show(item);
+ document.getElementById('practice').scrollIntoView({behavior:'smooth'});
+}
+function dataMsg(t){document.getElementById('dataMsg').textContent=t}
+async function copyText(text){
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch(e){}
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.focus();ta.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ document.body.removeChild(ta);return ok}
+function exportText(){
+ const NL=String.fromCharCode(10);
+ const all=allQs();
+ const done=all.filter(x=>store[x.id]&&store[x.id].rate).length;
+ const imp=QS.filter(x=>x.imp&&store[x.id]&&store[x.id].rate).length;
+ const totalCount=all.reduce((s,x)=>s+((store[x.id]||{}).count||0),0);
+ const items=all.filter(x=>{const v=store[x.id]||{};
+   const memo=(x.id===(cur&&cur.id)?document.getElementById('memo').value:(v.memo||'')).trim();
+   const concl=(x.id===(cur&&cur.id)?document.getElementById('conclusion').value:(v.conclusion||'')).trim();
+   return memo||concl||v.rate||hasFollow(v)||aiEvalOf(v)});
+ let text='東京高専推薦面接（2027年1月17日）の答えを一括評価してください。各質問ごとに良い点・直す点・深掘り質問を1つ、最後に全体の優先改善ポイントを3つください。'+NL+NL+'進捗：最重要15問 '+imp+'/15・全問 '+done+'/'+all.length+' 評価済み・練習'+totalCount+'回／メモ・評価がある質問 '+items.length+'問'+NL;
+ if(!items.length)text+=NL+'（まだメモ・自己評価が入っている質問はありません）'+NL;
+ items.forEach((x,i)=>{const v=store[x.id]||{};
+   const memo=(x.id===(cur&&cur.id)?document.getElementById('memo').value:(v.memo||'')).trim();
+   const concl=(x.id===(cur&&cur.id)?document.getElementById('conclusion').value:(v.conclusion||'')).trim();
+   text+=NL+'---'+NL+(i+1)+'. 質問（'+x.src+'）：'+x.q+NL+'結論：'+(concl||'（なし）')+NL+'りんの答えメモ：'+(memo||'（メモなし）')+NL+'自己評価：'+(v.rate||'（まだ付けてない）')+NL;
+   const ev=aiEvalOf(v);if(ev)text+='AI評価：'+ev.text.replace(/\n/g,'／')+(ev.at?'（'+fmtTime(ev.at)+'）':'')+NL;
+   FOLLOWUPS.forEach((fq,fi)=>{const fa=followAnswer(v,fi).trim();
+     if(fa)text+='深掘り質問'+(fi+1)+'：'+fq+NL+'深掘り回答'+(fi+1)+'：'+fa+NL});
+  });
+ const obj={app:'rin-mensetsu-qa',version:APP_VERSION,appVersion:APP_VERSION_LABEL,updated:APP_UPDATED,exportedAt:new Date().toISOString(),
+  progress:{importantRated:imp,importantTotal:15,rated:done,total:all.length,practiceCount:totalCount},data:store,
+  followups:Array.isArray(extra.followups)?extra.followups:[],
+  customQuestions:extra.customQuestions};
+ text+=NL+'--- ここから下は復元用データです（消さないでください） ---'+NL+JSON.stringify(obj);
+ return text}
+async function exportAll(){
+ const text=exportText();
+ const db=document.getElementById('dataBox');db.value=text;autoGrow(db);
+ const ok=await copyText(text);
+ meta.lastExportAt=new Date().toISOString();dirty=false;saveMeta();
+ let msg=ok?'一括書き出しをコピーしたよ（約'+text.length+'文字）。LINEでパパにそのまま貼って送ってね。下の欄にも表示してあるよ。':'コピーできなかったので、下の欄の文字を全部コピーして、LINEでパパに送ってね。';
+ if(text.length>5000)msg+='\n⚠️ 文が長い（'+text.length+'文字）から、LINEに貼ると途中で切れることがあるよ。テキストファイルに保存して添付で送るのがおすすめだよ。切れた文は取り込めないから、送った後に最後まで届いたかパパに確認してね。';
+ dataMsg(msg)}
+function parseHumanEvals(raw){
+ // JSONが無い場合の柔軟解析：「質問：〜」「AI評価：〜」形式を質問文で照合
+ const NL=String.fromCharCode(10);
+ const found={};
+ const blocks=raw.split(/---+/);
+ blocks.forEach(b=>{
+  const qm=b.match(/質問(?:（[^）]*）)?：([^\n]+)/);
+  const em=b.match(/AI評価：([\s\S]*?)(?=\n(?:結論|りんの答えメモ|自己評価|深掘り質問|深掘り回答|質問)|$)/);
+  if(qm&&em){
+   const qt=qm[1].trim();
+   const item=allQs().find(x=>x.q===qt||qt.includes(x.q)||x.q.includes(qt));
+   const text=em[1].trim().replace(/／/g,NL);
+   if(item&&text)found[item.id]={text:text,at:new Date().toISOString()};
+  }
+ });
+ return found;
+}
+function importAll(){
+ const raw=document.getElementById('dataBox').value.trim();
+ if(!raw){dataMsg('取り込む文を貼り付けてね。パパから返ってきた文を全部コピーして貼るんだよ。');return}
+ const marker='--- ここから下は復元用データです（消さないでください） ---';
+ const mi=raw.indexOf(marker);
+ let jsonText=null;
+ if(mi>=0)jsonText=raw.slice(mi+marker.length).trim();
+ else{const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a)jsonText=raw.slice(a,b+1)}
+ let parsed=null;
+ if(jsonText){
+  try{parsed=JSON.parse(jsonText)}catch(e){
+   if(mi>=0)dataMsg('取り込めなかったよ。文の最後の方が切れているみたい（LINEで長すぎて切れたかも）。パパに、ファイル添付でもう一度送ってもらってね。今のデータは壊してないよ。');
+   else dataMsg('読み取れなかったよ。書き出した文をそのまま全部貼り付けてね。今のデータは壊してないよ。');
+   return;
+  }
+ }
+ // JSONが無い：人間可読形式のAI評価だけを拾う／評価文そのものを今の質問に付ける
+ if(!parsed){
+  const evals=parseHumanEvals(raw);
+  const ids=Object.keys(evals);
+  if(ids.length){
+   if(!confirm(ids.length+'問分のAI評価を取り込むよ。今の答えは消さず、評価だけ上書きするよ。いい？')){dataMsg('取り込みをやめたよ。今のデータはそのままだよ。');return}
+   suppressDirty=true;
+   ids.forEach(id=>{store[id]=store[id]||{};store[id].aiEval=evals[id]});
+   saveStore();suppressDirty=false;dirty=false;renderStatus();
+   if(cur)show(cur);autoGrowAll();
+   dataMsg(ids.length+'問分のAI評価を取り込んだよ。各質問の下の「AI評価」を見てね。');
+   return;
+  }
+  if(cur&&raw.length>10){
+   if(!confirm('この文を、今の質問「'+cur.q+'」のAI評価として付けるよ。いい？')){dataMsg('取り込みをやめたよ。');return}
+   suppressDirty=true;
+   store[cur.id]=store[cur.id]||{};
+   store[cur.id].aiEval={text:raw,at:new Date().toISOString()};
+   saveStore();suppressDirty=false;dirty=false;renderStatus();show(cur);autoGrowAll();
+   dataMsg('今の質問にAI評価を付けたよ。下の「AI評価」を見てね。');
+   return;
+  }
+  dataMsg('取り込めるデータが見つからなかったよ。パパから返ってきた文を全部貼り付けてね。今のデータは壊してないよ。');
+  return;
+ }
+ const data=(parsed&&parsed.data&&typeof parsed.data==='object')?parsed.data:
+  ((parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:null);
+ if(!data){dataMsg('データの形が違うみたい。今のデータは壊してないよ。');return}
+ let count=0,evalCount=0;const clean={};
+ Object.keys(data).forEach(id=>{
+  if(!/^[A-Za-z0-9_-]{1,64}$/.test(id))return;
+  const v=data[id];if(!v||typeof v!=='object')return;
+  const e={};
+  if(typeof v.memo==='string'&&v.memo)e.memo=v.memo;
+  else if(typeof v.transcript==='string'&&v.transcript)e.memo=v.transcript;
+  if(typeof v.conclusion==='string'&&v.conclusion)e.conclusion=v.conclusion;
+  if(typeof v.count==='number'&&v.count>0)e.count=Math.floor(v.count);
+  const r=['◎','○','△'].includes(v.rate)?v.rate:({good:'◎',ok:'○',weak:'△'})[v.rating];
+  if(r)e.rate=r;
+  const ev=aiEvalOf(v);
+  if(ev){e.aiEval=ev;evalCount++}
+  if(v.follow&&typeof v.follow==='object'){
+   const fo={};
+   FOLLOWUPS.forEach((fq,fi)=>{
+    const f=Array.isArray(v.follow)?v.follow[fi]:v.follow[String(fi)];
+    const a=typeof f==='string'?f:(f&&(f.a||f.answer||f.text));
+    if(typeof a==='string'&&a)fo[String(fi)]={q:fq,a:a};
+   });
+   if(Object.keys(fo).length)e.follow=fo;
+  }
+  if(Object.keys(e).length){clean[id]=e;count++}});
+ // 人間可読部分にだけ評価がある場合も拾う
+ const humanEvals=parseHumanEvals(raw);
+ Object.keys(humanEvals).forEach(id=>{
+  if(clean[id]&&!clean[id].aiEval){clean[id].aiEval=humanEvals[id];evalCount++}
+  else if(!clean[id]){clean[id]={aiEval:humanEvals[id]};count++;evalCount++}
+ });
+ const customCount=(parsed&&Array.isArray(parsed.customQuestions))?parsed.customQuestions.length:0;
+ if(!count&&!customCount){
+  dataMsg('使える答え・AI評価が見つからなかったよ。今のデータは壊してないよ。');return}
+ const verNum=(typeof parsed.version==='number')?parsed.version:null;
+ let warn='';
+ if(verNum&&verNum>APP_VERSION)warn='\n⚠️ このデータは新しいバージョン（v'+verNum+'）で作られてるよ。このファイルは'+APP_VERSION_LABEL+'だから、パパに新しいHTMLをもらうと確実だよ。';
+ if(!confirm(count+'問分の答えと'+evalCount+'問分のAI評価を取り込むよ。\n今この端末にある答え・評価は、取り込む内容で上書きされるよ（取り込みに無い質問は消えないよ）。'+warn+'\n取り込んでいい？')){
+  dataMsg('取り込みをやめたよ。今のデータはそのままだよ。');return}
+ suppressDirty=true;
+ // 上書き方式：取り込みに無い質問は残す（評価だけ返ってきた場合に答えを消さない）
+ Object.keys(clean).forEach(id=>{
+  const prev=store[id]||{};
+  store[id]=Object.assign({},prev,clean[id]);
+ });
+ if(parsed&&Array.isArray(parsed.followups))extra.followups=parsed.followups;
+ if(parsed&&Array.isArray(parsed.customQuestions)){
+  const incoming=parsed.customQuestions.filter(x=>x&&typeof x.q==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(x.id||''))
+   .map(x=>({id:x.id,q:x.q,imp:false,src:'自作'}));
+  const known=new Set(extra.customQuestions.map(x=>x.id));
+  incoming.forEach(x=>{if(!known.has(x.id))extra.customQuestions.push(x)});
+ }
+ saveExtra();saveStore();
+ suppressDirty=false;dirty=false;meta.lastImportAt=new Date().toISOString();saveMeta();
+ if(cur&&allQs().some(x=>x.id===cur.id))show(cur);else setMode(mode);
+ autoGrowAll();requestAnimationFrame(autoGrowAll);
+ dataMsg(count+'問分の答えと'+evalCount+'問分のAI評価を取り込んだよ。各質問の下の「AI評価」を見てね。'+warn)}
+renderStatus();
+applyGuide();
+setMode('imp');
+autoGrowAll();requestAnimationFrame(autoGrowAll);
+</script></body></html>
